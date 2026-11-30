@@ -5,10 +5,11 @@
 name = "message-me-inbox"
 main = "index.mjs"
 compatibility_date = "2026-10-01"
-# The site sends messages to inbox.jordanbailey.dev, on the site's own domain:
-# corporate filters often block *.workers.dev. The workers.dev address stays on
-# for a while so pages opened before the move can still send.
-workers_dev = true
+# The Worker is reachable only at inbox.jordanbailey.dev, on the site's own
+# domain: corporate filters often block *.workers.dev, so those addresses
+# (and the per-version preview ones) are off.
+workers_dev = false
+preview_urls = false
 routes = [{ pattern = "inbox.jordanbailey.dev", custom_domain = true }]
 
 [[kv_namespaces]]
