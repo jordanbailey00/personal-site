@@ -9,7 +9,7 @@ export const profile = {
 
 // Where the "message me" page sends messages on the live site: the inbox
 // Worker in worker/. Local development always uses the dev server's inbox.
-export const messageEndpoint = 'https://message-me-inbox.jordanbailey.workers.dev/messages';
+export const messageEndpoint = 'https://inbox.jordanbailey.dev/messages';
 
 export const projects = [
   {
