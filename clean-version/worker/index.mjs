@@ -4,7 +4,8 @@ import { checkMessage } from '../assets/messages.js';
 // here; each message waits in the MESSAGES store until the reply tool on
 // Jordan's computer pulls it (with the private INBOX_TOKEN) and clears it.
 // Nothing here is ever shown on the site: publishing stays a local step.
-const ORIGINS = new Set(['https://www.jordanbailey.dev', 'https://jordanbailey.dev']);
+// The site and its copy on Vercel, whose /api/messages forwards here.
+const ORIGINS = new Set(['https://www.jordanbailey.dev', 'https://jordanbailey.dev', 'https://jordanbailey.vercel.app']);
 // Messages from one address in a window of time, to slow down floods.
 const RATE = { limit: 6, seconds: 600 };
 const MAX_BODY = 64 * 1024;

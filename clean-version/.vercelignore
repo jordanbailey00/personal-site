@@ -1,0 +1,7 @@
+# Never upload the reply tool's key, local test messages, or build output.
+.message-inbox.json
+inbox/
+dist/
+oracle/
+node_modules/
+worker/

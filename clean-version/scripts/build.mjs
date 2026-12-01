@@ -12,6 +12,9 @@ import { messagePage, validateMessages } from './messages.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
 const domain = 'https://www.jordanbailey.dev';
+// The copy on Vercel sends messages to its own /api/messages, which
+// vercel.json forwards to the inbox, so visitors never leave vercel.app.
+const formEndpoint = process.env.VERCEL ? '/api/messages' : messageEndpoint;
 const year = new Date().getUTCFullYear();
 // Changed stylesheets and behavior scripts get new URLs to avoid stale
 // GitHub Pages caches after deployment. A script's version also covers the
@@ -110,7 +113,7 @@ const messages = JSON.parse(await readFile(path.join(root, 'content/messages.jso
 validateMessages(messages);
 pages.set('/cv/', document('CV | Jordan Bailey', 'Jordan Bailey’s curriculum vitae: education, experience, honors, teaching, and technology skills.', '/cv/', renderCV(cv, { escape, icon, appearanceControls })));
 pages.set('/', document('Jordan Bailey | Software Engineer', 'Software engineer and MSCS student at Georgia Tech. Reinforcement learning, simulations, and games.', '/', `<main id="main" class="contents"><section aria-labelledby="name"><header class="top"><div class="identity"><img class="portrait" src="/assets/jordan.jpg" alt="Jordan Bailey" width="120" height="120" fetchpriority="high"><div><h1 id="name" class="name">Jordan Bailey</h1></div></div>${socials()}${messageLink}</header><div class="info">${intro}</div></section>${homeTabs()}</main>`, { lander: true, home: true, person: true }));
-pages.set('/message/', document('message me | Jordan Bailey', 'Say hello, ask Jordan a question, or draw something. Answered messages appear here for everyone to read.', '/message/', messagePage({ escape, messages, endpoint: messageEndpoint, email: profile.email, back: icon('arrow') }), { messages: true }));
+pages.set('/message/', document('message me | Jordan Bailey', 'Say hello, ask Jordan a question, or draw something. Answered messages appear here for everyone to read.', '/message/', messagePage({ escape, messages, endpoint: formEndpoint, email: profile.email, back: icon('arrow') }), { messages: true }));
 for (const project of projects) {
   const article = await readFile(path.join(root, 'content', `${project.slug}.html`), 'utf8');
   const pathname = projectPath(project);

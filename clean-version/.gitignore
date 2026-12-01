@@ -5,3 +5,4 @@ node_modules/
 inbox/
 # The live inbox's address and the reply tool's private key.
 .message-inbox.json
+.vercel/
