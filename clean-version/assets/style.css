@@ -89,14 +89,14 @@ svg{width:1em;height:1em;vertical-align:-.1em}
 .project-image{display:block}
 .project-image img{width:152px;aspect-ratio:2/1;object-fit:cover;object-position:center;border-radius:2px;transition:opacity .15s ease}
 .project-image:hover img{opacity:.86}
-.project-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.75rem;line-height:1.4rem}
-.tag{border:1px solid var(--tag-border);border-radius:4px;padding:2px 5px;color:var(--tag-ink)}
-.badge{background:var(--badge-bg);color:var(--badge-ink);border-radius:4px;padding:3px 6px}
+.project-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:.75rem;line-height:1.4}
+.tag{border:1px solid var(--tag-border);border-radius:4px;padding:1px 6px;color:var(--tag-ink)}
+.badge{background:var(--badge-bg);color:var(--badge-ink);border-radius:4px;padding:2px 6px}
 .project-title,.writing-list h3,.recommendation-title,.notes h3{font-family:var(--font-body);font-size:1rem;font-weight:600;line-height:1.6}
 .project-description,.writing-list p,.software-entry p,.notes p{font-size:.95rem;font-weight:400;color:var(--ink);line-height:1.3}
 .book-author{font-size:.85rem;font-weight:400;color:var(--muted);line-height:1.5}
 .project-links{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.35rem;font-size:.8rem;line-height:1.6}
-.project-title{line-height:1.4}
+.project .project-title{margin-top:0;line-height:1.4}
 .project-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:.88rem;line-height:1.4;color:var(--muted)}
 .project-links a{display:inline-flex;align-items:center;gap:5px}
 .project-links svg{color:var(--icon);width:12px;height:12px}
