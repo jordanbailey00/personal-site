@@ -10,7 +10,7 @@ npm run dev
 
 Open http://127.0.0.1:4173. The development server (`scripts/dev.mjs`, no dependencies) serves `dist/` and the local inbox for "message me"; its reply tool is at http://127.0.0.1:4173/inbox/. Re-run `npm run build` after editing. `npm run check` verifies the generated pages, internal links, theme persistence/device changes/storage fallbacks, retired style preference migration, keyboard menu dismissal, multi-article listing behavior, current-section tracking, and both star themes’ animation lifecycle.
 
-Profile and project metadata live in `content/site.mjs`. The four project summaries in `content/*.html` give a short, plain-language introduction and a few outcomes. Keep these around 100 words, with occasional light humor; long explanations belong in Writing, and implementation details belong on GitHub. The original long case studies remain in the retired site and Git history. `scripts/import-case-studies.cjs` is a legacy importer and would overwrite the concise summaries. Layout and page generation live in `scripts/build.mjs`; styling lives in `assets/style.css`.
+Profile and project metadata live in `content/site.mjs`. A project without a `repo` is private and gets no Code link. The project summaries in `content/*.html` give a short, plain-language introduction and a few outcomes. Keep these around 100 words, with occasional light humor (Equal Machinery is longer because its math is the point); long explanations belong in Writing, and implementation details belong on GitHub. The original long case studies remain in the retired site and Git history. `scripts/import-case-studies.cjs` is a legacy importer and would overwrite the concise summaries. Layout and page generation live in `scripts/build.mjs`; styling lives in `assets/style.css`.
 
 ## CV
 
@@ -34,6 +34,9 @@ To restore the original website, restore the deployment workflow from the archiv
 - RuneC and Fight Caves screenshots: the respective public project READMEs.
 - Byte World image: the original website's `public/byte_world_thumbnail.png`.
 - visualiz3r image: `docs/cpu-exploded.webp` from the public visualiz3r README.
+- Equal Machinery figure: drawn from the model's published ratings and standard errors (`output/ratings.csv` in f1-driver-skill-model), one curve per rated driver.
+- Forever Combat Sim, Abyss, and rs-gym images: each project's own share image or README screenshot, cropped to 2:1.
+- Forever Arena, f1 visualiz3r, and Formula 1 Trainer images: captured from the projects themselves.
 
 The reference person's biography, projects, and other personal content are not included.
 
