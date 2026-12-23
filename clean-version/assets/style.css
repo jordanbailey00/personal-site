@@ -69,13 +69,16 @@ svg{width:1em;height:1em;vertical-align:-.1em}
 .page-tools .back-link{margin-bottom:0}
 .info{padding:1rem 1rem 0}
 .info p+p{margin-top:1rem}
-/* Links in text: a horizon. An even hairline sits under the link with a low glow that spreads out past
+/* The homepage intro marks its link with color alone. */
+.info a{color:var(--focus)}
+.info a:is(:hover,:focus-visible){color:var(--ink)}
+/* Links in text on other pages: a horizon. An even hairline sits under the link with a low glow that spreads out past
    both ends of the word, never up into the letters; on hover the line fills in, the glow brightens, and the
    text takes the accent color. Footnote numbers, heading anchors, contents lists and image links keep their own looks. */
 @property --hz-glow{syntax:'<color>';inherits:false;initial-value:transparent}
-:is(.info,.prose) a:not(sup a,.heading-link,.project-image,.inline-contents a,:has(img)){--hz-glow:color-mix(in srgb,var(--focus) 34%,transparent);color:var(--ink);padding:0 .5em 4px;margin:0 -.5em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--focus),var(--focus)) 50% calc(100% - 2px)/0% 1px no-repeat,linear-gradient(90deg,transparent,var(--focus) 16%,var(--focus) 84%,transparent) 50% calc(100% - 2px)/calc(100% - .7em) 1px no-repeat,radial-gradient(50% 50% at 50% 50%,var(--hz-glow) 0 72%,transparent) 0 100%/100% 5px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .25s ease,--hz-glow .3s ease}
-:is(.info,.prose) a:not(sup a,.heading-link,.project-image,.inline-contents a,:has(img)):is(:hover,:focus-visible){--hz-glow:color-mix(in srgb,var(--focus) 60%,transparent);color:var(--focus);text-decoration:none;background-size:calc(100% - .7em) 1px,calc(100% - .7em) 1px,100% 5px}
-@media(prefers-reduced-motion:reduce){:is(.info,.prose) a,.hub-indicator{transition:none}.hub-panel{animation:none}}
+.prose a:not(sup a,.heading-link,.project-image,.inline-contents a,:has(img)){--hz-glow:color-mix(in srgb,var(--focus) 34%,transparent);color:var(--ink);padding:0 .5em 4px;margin:0 -.5em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--focus),var(--focus)) 50% calc(100% - 2px)/0% 1px no-repeat,linear-gradient(90deg,transparent,var(--focus) 16%,var(--focus) 84%,transparent) 50% calc(100% - 2px)/calc(100% - .7em) 1px no-repeat,radial-gradient(50% 50% at 50% 50%,var(--hz-glow) 0 72%,transparent) 0 100%/100% 5px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .25s ease,--hz-glow .3s ease}
+.prose a:not(sup a,.heading-link,.project-image,.inline-contents a,:has(img)):is(:hover,:focus-visible){--hz-glow:color-mix(in srgb,var(--focus) 60%,transparent);color:var(--focus);text-decoration:none;background-size:calc(100% - .7em) 1px,calc(100% - .7em) 1px,100% 5px}
+@media(prefers-reduced-motion:reduce){.prose a,.hub-indicator{transition:none}.hub-panel{animation:none}}
 .now a:hover,.contact-copy a:hover{text-decoration:underline;text-underline-offset:3px}
 /* Section underlines and 3rem gaps distinguish the main sections. */
 .section-title,.prose h2{font-family:var(--font-body);font-size:1.4rem;font-weight:500;line-height:1.6;margin:0 0 1rem;border-bottom:1px solid var(--line)}
